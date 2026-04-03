@@ -112,6 +112,21 @@ Edit this file before deploying. All other scripts dot-source it.
 
 ## Deployment
 
+### Recommended Run Schedule (Where + When)
+
+- **Collect-EndpointMetrics.ps1**
+  - **Where:** Every monitored endpoint
+  - **When:** Every 15 minutes (continuous)
+- **Build-Baselines.ps1**
+  - **Where:** One central admin/server machine
+  - **When:** Once daily at 2:00 AM
+- **Analyze-Anomalies.ps1**
+  - **Where:** Central admin/server machine
+  - **When:** On demand, or scheduled (recommended: daily in the morning after baseline build)
+- **Config.ps1**
+  - **Where:** Shared scripts folder
+  - **When:** Edit only when tuning paths, windows, thresholds, or actions
+
 ### Endpoints — `Collect-EndpointMetrics.ps1`
 Deploy via GPO Scheduled Task on all managed machines:
 - **Action:** `PowerShell.exe -NonInteractive -ExecutionPolicy Bypass -File "\\server\ITMonitoring\scripts\Collect-EndpointMetrics.ps1"`
